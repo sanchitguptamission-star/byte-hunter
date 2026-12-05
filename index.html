@@ -1,0 +1,173 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BYTE HUNTER | Sanchit</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #080d18;
+  color: #5cf2b0;
+  font-family: monospace;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+h1 {
+  font-size: 36px;
+  text-shadow: 0 0 15px #5cf2b0;
+}
+
+p {
+  color: #a8bfd4;
+}
+
+#game {
+  max-width: 500px;
+  margin: 25px auto;
+  padding: 20px;
+  border: 2px solid #5cf2b0;
+  border-radius: 15px;
+  box-shadow: 0 0 20px #174d43;
+}
+
+#arena {
+  height: 300px;
+  position: relative;
+  overflow: hidden;
+  background: #101d2b;
+  border: 1px solid #31566a;
+  margin: 20px 0;
+}
+
+#byte {
+  position: absolute;
+  font-size: 32px;
+  cursor: pointer;
+  display: none;
+  user-select: none;
+}
+
+button {
+  background: #5cf2b0;
+  color: #08121b;
+  border: none;
+  padding: 12px 25px;
+  font-weight: bold;
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+button:hover {
+  background: white;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  font-size: 17px;
+}
+
+#message {
+  min-height: 25px;
+  color: white;
+}
+</style>
+</head>
+
+<body>
+
+<h1>⚡ BYTE HUNTER</h1>
+<p>Welcome to Sanchit's Developer Arcade</p>
+<p>Collect bytes. Avoid bugs. Become a legend.</p>
+
+<div id="game">
+
+  <div class="stats">
+    <span>Score: <b id="score">0</b></span>
+    <span>Time: <b id="time">20</b>s</span>
+  </div>
+
+  <div id="arena">
+    <span id="byte" onclick="collect()">💾</span>
+  </div>
+
+  <button id="start" onclick="startGame()">
+    START GAME
+  </button>
+
+  <p id="message">Ready to test your coding reflexes?</p>
+
+</div>
+
+<p>BUILT BY SANCHIT | PYTHON • AI/ML • OPEN SOURCE</p>
+
+<script>
+let score = 0;
+let time = 20;
+let timer;
+let playing = false;
+
+const byte = document.getElementById("byte");
+const arena = document.getElementById("arena");
+
+function moveByte() {
+  const maxX = arena.clientWidth - 40;
+  const maxY = arena.clientHeight - 40;
+
+  byte.style.left = Math.random() * maxX + "px";
+  byte.style.top = Math.random() * maxY + "px";
+}
+
+function collect() {
+  if (!playing) return;
+
+  score++;
+  document.getElementById("score").textContent = score;
+  moveByte();
+}
+
+function startGame() {
+  clearInterval(timer);
+
+  score = 0;
+  time = 20;
+  playing = true;
+
+  document.getElementById("score").textContent = score;
+  document.getElementById("time").textContent = time;
+  document.getElementById("message").textContent =
+    "Collect as many bytes as possible!";
+
+  document.getElementById("start").disabled = true;
+  byte.style.display = "block";
+
+  moveByte();
+
+  timer = setInterval(() => {
+    time--;
+
+    document.getElementById("time").textContent = time;
+
+    if (time <= 0) {
+      clearInterval(timer);
+      playing = false;
+      byte.style.display = "none";
+
+      document.getElementById("start").disabled = false;
+      document.getElementById("message").textContent =
+        "Game Over! Your score: " + score;
+    }
+  }, 1000);
+}
+</script>
+
+</body>
+</html>
